@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>液位过程 PID 控制仿真系统</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>液位过程 PID 控制仿真系统</h1>
+      <p>以储水罐液位为被控对象，模拟 PID 控制、阀门扰动和控制性能指标。</p>
+    </div>
+    <div class="badge">Process Control Course Project</div>
+  </header>
+
+  <main class="page">
+    <section class="control-panel">
+      <div class="block">
+        <h2>一、控制目标</h2>
+        <div class="grid">
+          <label>目标液位 h<sub>r</sub> / m <input id="setpoint" type="number" value="1.60" step="0.05"></label>
+          <label>仿真时长 / s <input id="simTime" type="number" value="160" step="10"></label>
+          <label>采样周期 / s <input id="dt" type="number" value="0.1" step="0.01"></label>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>二、PID 控制器</h2>
+        <div class="grid">
+          <label>Kp <input id="kp" type="number" value="7.5" step="0.1"></label>
+          <label>Ki <input id="ki" type="number" value="0.18" step="0.01"></label>
+          <label>Kd <input id="kd" type="number" value="1.4" step="0.1"></label>
+        </div>
+        <div class="buttons compact">
+          <button data-mode="smooth">平稳调节</button>
+          <button data-mode="balanced">综合调节</button>
+          <button data-mode="aggressive">快速调节</button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>三、储水罐对象参数</h2>
+        <div class="grid">
+          <label>水箱截面积 A / m² <input id="area" type="number" value="1.20" step="0.05"></label>
+          <label>出流系数 C <input id="outCoef" type="number" value="0.42" step="0.01"></label>
+          <label>最大进水流量 / m³/s <input id="flowMax" type="number" value="1.20" step="0.05"></label>
+          <label>初始液位 / m <input id="initialLevel" type="number" value="0.35" step="0.05"></label>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>四、阀门扰动</h2>
+        <div class="grid">
+          <label class="checkline"><input id="disturbEnable" type="checkbox" checked> 启用出水阀扰动</label>
+          <label>扰动时刻 / s <input id="disturbTime" type="number" value="80" step="5"></label>
+          <label>扰动增加量 <input id="disturbValue" type="number" value="0.18" step="0.01"></label>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="simulateBtn" class="primary">运行仿真</button>
+        <button id="downloadBtn">导出数据</button>
+        <button id="defaultBtn">恢复默认</button>
+      </div>
+    </section>
+
+    <section class="result-panel">
+      <div class="summary">
+        <div><span>最大超调</span><strong id="overshoot">--</strong></div>
+        <div><span>稳态误差</span><strong id="steadyError">--</strong></div>
+        <div><span>调节时间</span><strong id="settlingTime">--</strong></div>
+        <div><span>IAE</span><strong id="iae">--</strong></div>
+        <div><span>ISE</span><strong id="ise">--</strong></div>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>液位响应曲线</h2>
+          <span>设定液位与实际液位对比</span>
+        </div>
+        <canvas id="levelChart" width="1100" height="430"></canvas>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>进水流量控制量</h2>
+          <span>PID 输出的泵流量变化</span>
+        </div>
+        <canvas id="flowChart" width="1100" height="330"></canvas>
+      </article>
+
+      <article class="analysis card">
+        <h2>仿真结论</h2>
+        <p id="analysisText">点击“运行仿真”后生成分析。</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
